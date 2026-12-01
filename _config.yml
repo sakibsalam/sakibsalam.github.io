@@ -120,6 +120,21 @@ pagination:
 disqus_shortname: 
 # https://help.disqus.com/en/articles/1717111-what-s-a-shortname
 
+# Comments on blog posts through giscus (comments are stored in GitHub Discussions).
+# Set `comments: false` in a post's front matter to turn them off for that post.
+# https://giscus.app
+giscus:
+  repo: sakibsalam/sakibsalam.github.io
+  repo_id: R_kgDOQPjmig
+  category: Announcements
+  category_id: DIC_kwDOQPjmis4DMW6q
+  mapping: pathname
+  strict: 1
+  reactions_enabled: 1
+  emit_metadata: 0
+  input_position: bottom
+  lang: en
+
 # External sources.
 # If you have blog posts published on medium.com or other exteranl sources,
 # you can display them in your blog by adding a link to the RSS feed.

@@ -25,6 +25,10 @@ Use `$$ ... $$` for math. Inside a sentence it renders inline; on its own paragr
 
 Put image files in `assets/img/blog/` and link them as shown in the template.
 
+## Comments
+
+Comments appear under every post through giscus: readers sign in with GitHub, and the comments live in the repository's Discussions tab. Add `comments: false` to a post's front matter to turn them off for that post.
+
 ## Publishing
 
 ```

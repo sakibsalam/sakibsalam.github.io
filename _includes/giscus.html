@@ -1,7 +1,18 @@
+{% comment %} Posts with page.lang == bn also use the en UI language here; change data-lang below if a Bangla locale is wanted. {% endcomment %}
 <div id="giscus_thread" style="max-width: {{ site.max_width }}; margin: 0 auto;">
   <script>
-    let giscusTheme = localStorage.getItem("theme");
-    let giscusAttributes = {
+    (function () {
+      // Map the site theme (data-theme on <html>, stored value, or the OS preference) to a giscus theme.
+      function currentGiscusTheme() {
+        let theme = document.documentElement.getAttribute("data-theme");
+        if (!theme) {
+          try { theme = localStorage.getItem("theme"); } catch (e) { theme = null; }
+        }
+        if (theme === "dark" || theme === "light") return theme;
+        return "preferred_color_scheme";
+      }
+
+      let giscusAttributes = {
         "src": "https://giscus.app/client.js",
         "data-repo": "{{ site.giscus.repo }}",
         "data-repo-id": "{{ site.giscus.repo_id }}",
@@ -12,16 +23,30 @@
         "data-reactions-enabled": "{{ site.giscus.reactions_enabled }}",
         "data-emit-metadata": "{{ site.giscus.emit_metadata }}",
         "data-input-position": "{{ site.giscus.input_position }}",
-        "data-theme": giscusTheme,
+        "data-theme": currentGiscusTheme(),
         "data-lang": "{{ site.giscus.lang }}",
         "crossorigin": "anonymous",
         "async": "",
-    };
+      };
 
+      let giscusScript = document.createElement("script");
+      Object.entries(giscusAttributes).forEach(([key, value]) => giscusScript.setAttribute(key, value));
+      document.getElementById("giscus_thread").appendChild(giscusScript);
 
-    let giscusScript = document.createElement("script");
-    Object.entries(giscusAttributes).forEach(([key, value]) => giscusScript.setAttribute(key, value));
-    document.getElementById("giscus_thread").appendChild(giscusScript);
+      // Follow the site theme toggle: theme.js changes data-theme on <html>.
+      function sendGiscusTheme() {
+        let frame = document.querySelector("iframe.giscus-frame");
+        if (!frame || !frame.contentWindow) return;
+        frame.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: currentGiscusTheme() } } },
+          "https://giscus.app"
+        );
+      }
+      new MutationObserver(sendGiscusTheme).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"],
+      });
+    })();
   </script>
   <noscript>Please enable JavaScript to view the <a href="http://giscus.app/?ref_noscript">comments powered by giscus.</a></noscript>
 </div>
