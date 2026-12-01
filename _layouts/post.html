@@ -46,7 +46,7 @@ layout: default
       {%- endif -%}
     </p>
     {%- endif %}
-    <p class="post-meta">{% if is_bn %}{% include bn_date.html date=page.date %}{% else %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}{%- if page.author -%} • {{ page.author }}{%- endif -%}{%- if page.meta -%} • {{ page.meta }}{%- endif -%}</p>
+    <p class="post-meta">{% if is_bn %}{% include bn_date.html date=page.date %}{% else %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}{% if page.author %} &middot; {{ page.author }}{% endif %}{%- if page.meta -%} • {{ page.meta }}{%- endif -%}</p>
     <p class="post-tags">
       <a href="{{ year | prepend: '/blog/' | prepend: site.baseurl}}"> <i class="fas fa-calendar fa-sm"></i> {{ year }} </a>
       {%- if tags != "" %}
