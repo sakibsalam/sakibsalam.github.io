@@ -40,7 +40,7 @@
     row.appendChild(inp);
     root.appendChild(row);
 
-    var W = 400, H = 270, L = 44, R = 388, T = 30, B = 205;
+    var W = 400, H = 262, L = 44, R = 388, T = 30, B = 205;
     var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'font-size': '13' });
     root.appendChild(svg);
 

@@ -6,7 +6,7 @@ description: "One number, the mean, already limits how often extreme values can 
 tags: [math, probability]
 author: Sakib Salam
 _styles: |
-  .markov-widget { margin: 1.5rem 0 0.25rem; padding: 0.9rem 1rem; border: 1px solid var(--global-divider-color); border-radius: 8px; background: var(--global-bg-color); }
+  .markov-widget { max-width: 540px; margin: 1.25rem auto 0.25rem; padding: 0.9rem 1rem; border: 1px solid var(--global-divider-color); border-radius: 8px; background: var(--global-bg-color); }
   .markov-widget svg { display: block; width: 100%; height: auto; color: var(--global-text-color); font: inherit; overflow: visible; }
   .markov-controls { margin: 0 0 0.6rem; }
   .markov-controls label { display: block; margin: 0 0 0.25rem; }
@@ -15,7 +15,8 @@ _styles: |
   .markov-value { font-weight: 600; }
   .markov-readout { margin: 0.6rem 0 0; font-weight: 600; }
   .markov-readout .markov-note { font-weight: 400; }
-  .markov-caption { margin: 0.25rem 0 1.5rem; font-size: 0.875rem; color: var(--global-text-color-light); }
+  .markov-caption { max-width: 540px; margin: 0.25rem auto 1.25rem; font-size: 0.875rem; color: var(--global-text-color-light); }
+  .markov-end { max-width: none; margin: 1rem 0; }
 ---
 
 I've been meaning to start a blog for a while, somewhere to write about whatever is on my mind, and I kept getting stuck on where to begin. Then it seemed obvious. What better place to start than Markov?
@@ -26,76 +27,78 @@ That idea is the Markov property, and it isn't the result this post is about. It
 
 ---
 
-Imagine a town where the average household income is $50,000 a year. Someone asks you: what fraction of households could be earning $250,000 or more?
+Imagine a town where the average household income is $50,000 a year. Now someone asks you: *what fraction of the town could be earning $250,000 or more?*
 
-It sounds like a question you can't answer. You don't know whether incomes follow a bell curve, whether a few billionaires live there, or how anything else is spread out. All you have is one number, the average.
+My first reaction would be that I can't answer that. I don't know if incomes follow a bell curve, whether a couple of billionaires live there, or anything else about how the money is spread out. All I have is one number, the average.
 
-That one number is enough to say this for certain: **at most 20% of households earn $250,000 or more.**
+Turns out that one number is enough. **No more than 20% of the town can earn $250,000 or more.**
 
-Here is why. Suppose 20% of households earn exactly $250,000 and everyone else earns nothing. The average is then
+Why? Say 20% of households earn exactly $250,000 and everyone else earns nothing at all. Then the average is
 
 $$
-0.20 \times 250{,}000 + 0.80 \times 0 = 50{,}000.
+0.20 \times 250{,}000 + 0.80 \times 0 = 50{,}000,
 $$
 
-That uses up the whole average. Push the share of high earners to 21% and the average has to be at least $52,500, even if everyone else earns zero. Incomes can't go below zero, so nothing is left to pull the average back down. Try it yourself:
+and that already uses up the whole $50,000. Now try 21%. Even with everyone else at zero, the average climbs to $52,500, which contradicts what we know. Since nobody's income can go below zero, there is no way to drag it back down. Move the slider and see where it breaks:
 
 <div id="markov-share" class="markov-widget"></div>
 <p class="markov-caption">Everyone below $250,000 is set to $0, the most generous case. Above 20%, even that can't keep the average at $50,000.</p>
 <noscript><p class="markov-caption">The interactive figures need JavaScript.</p></noscript>
 
-That argument is Markov's inequality.
+That simple bit of bookkeeping is Markov's inequality.
 
 ## The statement
 
-For any random variable $$X$$ that can't be negative, and any cutoff $$a > 0$$,
+Take any random variable $$X$$ that can't be negative, and any cutoff $$a > 0$$. Then
 
 $$
 \mathbb{P}(X \ge a) \le \frac{\mathbb{E}[X]}{a}.
 $$
 
-The chance that $$X$$ reaches $$a$$ is at most the mean divided by $$a$$. In the town, $$\mathbb{E}[X] = 50{,}000$$ and $$a = 250{,}000$$, so the bound is $$50{,}000 / 250{,}000 = 0.2$$. Raise the cutoff and the bound falls like $$1/a$$: double it and the bound halves.
+In words: the chance that $$X$$ is at least $$a$$ can't be bigger than the mean divided by $$a$$. For our town that's $$50{,}000 / 250{,}000 = 0.2$$. Notice the bound shrinks like $$1/a$$, so if you double the cutoff, the bound is cut in half.
 
-## Two words that do the work
+## Two words worth slowing down for
 
-**Non-negative.** The whole argument rests on $$X \ge 0$$. Income, waiting times, heights, and counts all qualify. Without it the inequality fails. Suppose half the households earn $250,000 and the other half are $250,000 in debt. The average is $0, yet half the town clears $250,000, while Markov's bound would claim nobody does. Negative values let the high earners hide behind the debtors.
+**Non-negative.** Everything hangs on $$X \ge 0$$. Income, the time you wait for a bus, heights, counts: all fine. Drop this condition and the inequality falls apart. Picture a town where half the households earn $250,000 and the other half owe $250,000. The average is $0, but half the town is at $250,000, while Markov would say nobody is. The debt cancels out the high earners, and the average stops telling you anything about the tail.
 
-**Monotone.** A monotone (non-decreasing) function never goes down: if $$x_1 \le x_2$$ then $$f(x_1) \le f(x_2)$$. Two monotone facts show up here. The tail $$\mathbb{P}(X \ge a)$$ can only stay flat or fall as you raise the cutoff $$a$$. And expectation is monotone: if one random variable is always at least as large as another, its average is at least as large too. The proof below runs on this second fact.
+**Monotone.** A monotone (non-decreasing) function never goes down: if $$x_1 \le x_2$$, then $$f(x_1) \le f(x_2)$$. Two monotone facts matter here. First, $$\mathbb{P}(X \ge a)$$ can only stay the same or drop as you raise the bar $$a$$. Second, and this is the one the proof needs, expectation is monotone: if one random variable is always at least as big as another, its average is at least as big too.
 
-## The proof in one picture
+## The proof, in one picture
 
-Compare $$X$$ with a cruder quantity that equals $$a$$ when $$X \ge a$$ and $$0$$ otherwise. Write it as $$a \cdot \mathbf{1}\{X \ge a\}$$, where the indicator $$\mathbf{1}\{\cdot\}$$ is 1 when the condition holds and 0 when it doesn't.
+The trick is to compare $$X$$ with a much cruder version of itself, something that equals $$a$$ when $$X \ge a$$ and $$0$$ otherwise. We write it as $$a \cdot \mathbf{1}\{X \ge a\}$$, where the indicator $$\mathbf{1}\{\cdot\}$$ is just a switch: 1 when the condition is true, 0 when it isn't.
 
 <div id="markov-proof" class="markov-widget"></div>
 <p class="markov-caption">The line X is never below the step. Averaging both sides gives E[X] ≥ a · P(X ≥ a).</p>
 
-The line never dips below the step:
+Look at the picture. The line never goes below the step:
 
-- If $$X \ge a$$, the step sits at height $$a$$, and $$X$$ is at least $$a$$.
-- If $$X < a$$, the step sits at $$0$$, and $$X$$ is at least $$0$$ because it is non-negative.
+- If $$X \ge a$$, the step is at height $$a$$, and $$X$$ is at least $$a$$.
+- If $$X < a$$, the step is at $$0$$, and $$X$$ is at least $$0$$ because it can't be negative.
 
-So $$X \ge a \cdot \mathbf{1}\{X \ge a\}$$ always holds. Take averages of both sides. Expectation is monotone, and the average of an indicator is a probability, so
+So $$X \ge a \cdot \mathbf{1}\{X \ge a\}$$ no matter what. Take the average of both sides. Expectation is monotone, and the average of an indicator is just a probability, so
 
 $$
 \mathbb{E}[X] \ge a \cdot \mathbb{P}(X \ge a).
 $$
 
-Divide by $$a$$ and you have the inequality.
+Divide by $$a$$ and we're done. Two lines!
 
-The shaded gap in the picture is everything the bound throws away. The bound is exact only when that gap averages to zero, which happens when $$X$$ takes just the two values $$0$$ and $$a$$. That is the town from the opening, where 20% earn $250,000 and everyone else earns nothing.
+The shaded region is everything the bound ignores. The bound is exact only if that region averages to zero, which means $$X$$ only ever takes the values $$0$$ and $$a$$. That's our town from the beginning: 20% at $250,000 and everyone else at zero.
 
-## How good is the bound?
+## So how good is the bound?
 
-Usually loose, which is the price of assuming almost nothing. The plot below keeps the mean at $50,000 and compares the actual chance of reaching the cutoff with Markov's bound, for three ways incomes could be spread out.
+Most of the time, not very. That's what you pay for assuming almost nothing. The plot below keeps the mean at $50,000 and compares the real tail probability with Markov's bound for three different ways the incomes could be spread out.
 
 <div id="markov-tail" class="markov-widget"></div>
 <p class="markov-caption">Mean fixed at $50,000. The bound holds for all three, but only the all-or-nothing town touches it, and only at $250,000.</p>
 
-At $$a = 250{,}000$$, the exponential tail is $$e^{-5} \approx 0.7\%$$ against Markov's 20%. The log-normal, with its longer right tail, reaches about 1.7%.
+At $$a = 250{,}000$$, an exponential income distribution puts only $$e^{-5} \approx 0.7\%$$ of households above the cutoff, while Markov allows up to 20%. The log-normal has a heavier right tail and gets to about 1.7%. Still nowhere close.
 
-Markov's inequality is a guarantee. It has to hold for every non-negative distribution with that mean, the worst one included, so for any particular distribution it is usually far from the truth.
+The reason is that Markov's inequality has to hold for every non-negative distribution with that mean, including the worst one. For any particular distribution it's usually way off. I think of it as a safety net you can always fall back on rather than an estimate.
 
 ## Check it in R
+
+I like to see these things by simulation:
 
 ```r
 set.seed(1)
@@ -106,27 +109,27 @@ mean(x >= a)  # simulated tail, about 0.0067
 mean(x) / a   # Markov bound, about 0.2
 ```
 
-Swap in `rlnorm(1e6, meanlog = log(50000) - 0.5, sdlog = 1)` for the log-normal case.
+For the log-normal case, swap in `rlnorm(1e6, meanlog = log(50000) - 0.5, sdlog = 1)`.
 
-## Why such a weak bound matters
+## Why care about such a weak bound?
 
-Its strength is how little it assumes, and sharper bounds are built on top of it. Apply Markov to $$(X - \mu)^2$$, which is non-negative, and you get Chebyshev's inequality:
+Because it asks for so little, you can build sharper bounds on top of it. Apply Markov to $$(X - \mu)^2$$, which is non-negative, and out comes Chebyshev's inequality:
 
 $$
 \mathbb{P}\big(\lvert X - \mu \rvert \ge k\big) = \mathbb{P}\big((X - \mu)^2 \ge k^2\big) \le \frac{\operatorname{Var}(X)}{k^2}.
 $$
 
-Apply it to $$e^{tX}$$ for some $$t > 0$$ and you get the Chernoff bound,
+Apply it to $$e^{tX}$$ with $$t > 0$$ and you get the Chernoff bound,
 
 $$
 \mathbb{P}(X \ge a) = \mathbb{P}\big(e^{tX} \ge e^{ta}\big) \le e^{-ta}\, \mathbb{E}\big[e^{tX}\big],
 $$
 
-which can fall off exponentially in $$a$$. Each one is the same short proof with a better choice of non-negative variable.
+which can drop off exponentially in $$a$$. Same two-line proof every time. The only thing that changes is which non-negative quantity you feed into it.
 
 ## A bit of history
 
-The inequality carries Markov's name, but it appeared earlier in the work of his teacher, Pafnuty Chebyshev, and many analysis texts still call it Chebyshev's inequality. The result we now call Chebyshev's inequality was first proved by Irénée-Jules Bienaymé in 1853 and more generally by Chebyshev in 1867. Markov gave another proof in his 1884 thesis.
+The name is a little unfair. The inequality shows up earlier in the work of Markov's teacher, Pafnuty Chebyshev, and plenty of analysis books still call it Chebyshev's inequality. The one we now call Chebyshev's inequality was first proved by Irénée-Jules Bienaymé in 1853 and more generally by Chebyshev in 1867, and Markov gave another proof in his 1884 thesis. So the names got shuffled a bit along the way.
 
 ## References and further reading
 
@@ -140,6 +143,6 @@ The inequality carries Markov's name, but it appeared earlier in the work of his
 
 ---
 
-<p class="markov-caption"><em>I wrote this post with help from Claude (Anthropic), which helped edit the text, build the interactive figures, and find references and study material.</em></p>
+<p class="markov-caption markov-end"><em><strong>AI disclosure.</strong> Claude (Anthropic) assisted with formatting and editing the text, wrote the code for the interactive plots, and helped find references. I reviewed the final version and take responsibility for its content.</em></p>
 
 <script defer src="{{ '/assets/js/blog/markov-inequality.js' | relative_url }}"></script>
