@@ -18,6 +18,14 @@ _styles: |
   .markov-caption { margin: 0.25rem 0 1.5rem; font-size: 0.875rem; color: var(--global-text-color-light); }
 ---
 
+I've been meaning to start a blog for a while, somewhere to write about whatever is on my mind, and I kept getting stuck on where to begin. Then it seemed obvious. What better place to start than Markov?
+
+I firmly believe the next step depends on the current one, and the current one is a consequence of the step right before it. If I can live a better day today, there's a good chance tomorrow will be a better day too.
+
+That idea is the Markov property, and it isn't the result this post is about. It's the same Markov, though. Enough philosophy. On to the first post: Markov's inequality.
+
+---
+
 Imagine a town where the average household income is $50,000 a year. Someone asks you: what fraction of households could be earning $250,000 or more?
 
 It sounds like a question you can't answer. You don't know whether incomes follow a bell curve, whether a few billionaires live there, or how anything else is spread out. All you have is one number, the average.
@@ -83,9 +91,9 @@ Usually loose, which is the price of assuming almost nothing. The plot below kee
 <div id="markov-tail" class="markov-widget"></div>
 <p class="markov-caption">Mean fixed at $50,000. The bound holds for all three, but only the all-or-nothing town touches it, and only at $250,000.</p>
 
-At $$a = 250{,}000$$, the exponential tail is $$e^{-5} \approx 0.7\%$$ against Markov's 20%. The log-normal, with its longer right tail, reaches about 1.7%. Only the all-or-nothing town hits the bound, and only at that one cutoff.
+At $$a = 250{,}000$$, the exponential tail is $$e^{-5} \approx 0.7\%$$ against Markov's 20%. The log-normal, with its longer right tail, reaches about 1.7%.
 
-So Markov's inequality is a guarantee, not an estimate. It has to hold for every non-negative distribution with that mean, the worst one included, which is why it is usually far from the truth for any particular one.
+Markov's inequality is a guarantee. It has to hold for every non-negative distribution with that mean, the worst one included, so for any particular distribution it is usually far from the truth.
 
 ## Check it in R
 
