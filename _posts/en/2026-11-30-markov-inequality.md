@@ -120,4 +120,18 @@ which can fall off exponentially in $$a$$. Each one is the same short proof with
 
 The inequality carries Markov's name, but it appeared earlier in the work of his teacher, Pafnuty Chebyshev, and many analysis texts still call it Chebyshev's inequality. The result we now call Chebyshev's inequality was first proved by Irénée-Jules Bienaymé in 1853 and more generally by Chebyshev in 1867. Markov gave another proof in his 1884 thesis.
 
+## References and further reading
+
+1. Wasserman, L. (2004). *All of Statistics: A Concise Course in Statistical Inference*. Springer. Chapter 4 covers Markov, Chebyshev, and related inequalities.
+2. Casella, G., & Berger, R. L. (2002). *Statistical Inference* (2nd ed.). Duxbury. Section 3.6.
+3. Ross, S. M. (2019). *A First Course in Probability* (10th ed.). Pearson. Chapter 8.
+4. Pishro-Nik, H. (2014). *Introduction to Probability, Statistics, and Random Processes*. Kappa Research. [Section 6.2.2](https://probabilitycourse.com/chapter6/6_2_2_markov_chebyshev_inequalities.php), free online.
+5. Boucheron, S., Lugosi, G., & Massart, P. (2013). *Concentration Inequalities: A Nonasymptotic Theory of Independence*. Oxford University Press. Where to go next for Chernoff-type bounds.
+6. Seneta, E. (2013). A tricentenary history of the law of large numbers. *Bernoulli, 19*(4), 1088–1121. [https://doi.org/10.3150/12-BEJSP12](https://doi.org/10.3150/12-BEJSP12)
+7. [Markov's inequality](https://en.wikipedia.org/wiki/Markov%27s_inequality) and [Chebyshev's inequality](https://en.wikipedia.org/wiki/Chebyshev%27s_inequality), Wikipedia, for the history and naming.
+
+---
+
+<p class="markov-caption"><em>I wrote this post with help from Claude (Anthropic), which helped edit the text, build the interactive figures, and find references and study material.</em></p>
+
 <script defer src="{{ '/assets/js/blog/markov-inequality.js' | relative_url }}"></script>
