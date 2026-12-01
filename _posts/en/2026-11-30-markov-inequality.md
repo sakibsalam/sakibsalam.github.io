@@ -116,7 +116,10 @@ For the log-normal case, swap in `rlnorm(1e6, meanlog = log(50000) - 0.5, sdlog 
 Because it asks for so little, you can build sharper bounds on top of it. Apply Markov to $$(X - \mu)^2$$, which is non-negative, and out comes Chebyshev's inequality:
 
 $$
-\mathbb{P}\big(\lvert X - \mu \rvert \ge k\big) = \mathbb{P}\big((X - \mu)^2 \ge k^2\big) \le \frac{\operatorname{Var}(X)}{k^2}.
+\begin{aligned}
+\mathbb{P}\big(\lvert X - \mu \rvert \ge k\big) &= \mathbb{P}\big((X - \mu)^2 \ge k^2\big) \\
+&\le \frac{\operatorname{Var}(X)}{k^2}.
+\end{aligned}
 $$
 
 Apply it to $$e^{tX}$$ with $$t > 0$$ and you get the Chernoff bound,

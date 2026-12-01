@@ -712,3 +712,7 @@ progress {
      display: block;
      height: inherit;
  }
+
+// Keep wide code blocks and display equations inside the page on small screens
+.post-content pre { overflow-x: auto; }
+.post-content mjx-container[display="true"] { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
