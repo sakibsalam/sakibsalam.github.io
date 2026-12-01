@@ -146,6 +146,6 @@ The name is a little unfair. The inequality shows up earlier in the work of Mark
 
 ---
 
-<p class="markov-caption markov-end"><em><strong>AI disclosure.</strong> Claude (Anthropic) assisted with formatting and editing the text, wrote the code for the interactive plots, and helped find references. I reviewed the final version and take responsibility for its content.</em></p>
+<p class="markov-caption markov-end"><em>I used Claude (Opus 5.5 and Sonnet 5.5) to format and edit this post and to write the code for the interactive plots. For the record, P(the bad jokes are mine | Claude helped) = 1.</em></p>
 
 <script defer src="{{ '/assets/js/blog/markov-inequality.js' | relative_url }}"></script>
