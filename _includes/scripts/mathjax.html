@@ -1,13 +1,109 @@
   {%- if site.enable_math -%}
   <!-- MathJax -->
+  <style>
+    mjx-container[data-tex] { user-select: text; -webkit-user-select: text; }
+    mjx-container[data-tex]::selection,
+    mjx-container[data-tex] *::selection { background: rgba(0, 123, 255, .25); }
+    mjx-container[data-tex][data-sel] > mjx-math { background: rgba(0, 123, 255, .25); }
+    mjx-assistive-mml { position: absolute !important; clip: rect(1px, 1px, 1px, 1px); overflow: hidden; width: 1px; height: 1px; }
+  </style>
   <script type="text/javascript">
-    window.MathJax = {
-      tex: {
-        tags: 'ams',
-        inlineMath: [['\\(', '\\)']]
+    (function () {
+      function tagMath() {
+        try {
+          var list = window.MathJax && MathJax.startup && MathJax.startup.document
+            ? MathJax.startup.document.math : null;
+          if (!list) return;
+          for (var item of list) {
+            var root = item && item.typesetRoot;
+            if (!root || root.setAttribute === undefined) continue;
+            root.setAttribute('data-tex', item.math || '');
+            root.setAttribute('data-display', item.display ? 'true' : 'false');
+          }
+        } catch (err) { /* tagging is best effort */ }
       }
-    };
+
+      window.MathJax = {
+        tex: {
+          tags: 'ams',
+          inlineMath: [['\\(', '\\)']]
+        },
+        startup: {
+          pageReady: function () {
+            return MathJax.startup.defaultPageReady().then(function () {
+              tagMath();
+              // Re-tag after later typesetting (e.g. MathJax.typesetPromise).
+              if (!MathJax.__tagWrapped && MathJax.typesetPromise) {
+                MathJax.__tagWrapped = true;
+                var orig = MathJax.typesetPromise;
+                MathJax.typesetPromise = function () {
+                  return orig.apply(MathJax, arguments).then(function (r) { tagMath(); return r; });
+                };
+              }
+            });
+          }
+        }
+      };
+
+      var BLOCKS = 'p, li, h1, h2, h3, h4, h5, h6, div, pre, blockquote';
+
+      document.addEventListener('copy', function (e) {
+        try {
+          var sel = window.getSelection();
+          if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+          var range = sel.getRangeAt(0);
+
+          var anc = range.commonAncestorContainer;
+          if (anc.nodeType !== 1) anc = anc.parentElement;
+          var inside = anc && anc.closest ? anc.closest('mjx-container[data-tex]') : null;
+
+          var frag = range.cloneContents();
+          var found = frag.querySelectorAll('mjx-container[data-tex]');
+          if (!inside && found.length === 0) return;
+
+          var text;
+          if (inside) {
+            text = texOf(inside);
+          } else {
+            found.forEach(function (c) {
+              c.replaceWith(document.createTextNode(texOf(c)));
+            });
+            frag.querySelectorAll(BLOCKS).forEach(function (b) {
+              b.appendChild(document.createTextNode('\n\n'));
+            });
+            text = frag.textContent;
+          }
+          text = text.replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+          e.clipboardData.setData('text/plain', text);
+          e.preventDefault();
+        } catch (err) { /* fall back to the default copy */ }
+      });
+
+      // Glyphs are CSS pseudo-elements, so block formulas inside a selection
+      // get no native highlight; flag them so CSS can paint one.
+      var selTimer = null;
+      document.addEventListener('selectionchange', function () {
+        if (selTimer) return;
+        selTimer = setTimeout(function () {
+          selTimer = null;
+          try {
+            var sel = window.getSelection();
+            var range = sel && sel.rangeCount && !sel.isCollapsed ? sel.getRangeAt(0) : null;
+            document.querySelectorAll('mjx-container[data-tex]').forEach(function (c) {
+              if (range && range.intersectsNode(c)) c.setAttribute('data-sel', '');
+              else c.removeAttribute('data-sel');
+            });
+          } catch (err) { /* cosmetic only */ }
+        }, 30);
+      });
+
+      function texOf(c) {
+        var tex = c.getAttribute('data-tex') || '';
+        return c.getAttribute('data-display') === 'true'
+          ? '\n$$\n' + tex.trim() + '\n$$\n'
+          : '$' + tex + '$';
+      }
+    })();
   </script>
   <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@{{ site.mathjax.version }}/es5/tex-mml-chtml.js"></script>
-  <script defer src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   {%- endif %}
