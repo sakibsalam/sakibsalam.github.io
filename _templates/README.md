@@ -9,6 +9,16 @@ English posts live in `_posts/en/`. Bangla posts live in `_posts/bn/`. The folde
 3. Fill in `title`, `date`, `description`, and `tags`. Tags I use: `math`, `philosophy`, `observations`.
 4. Write below the second `---`.
 
+## Posts with R code (Quarto)
+
+For a post with R code, figures, or simulations, write it in Quarto instead of plain Markdown. The source stays in `_quarto/`, which Jekyll ignores.
+
+1. Copy `post.qmd` from this folder into `_quarto/` and rename it `YYYY-MM-DD-short-slug.qmd`, the same way as above.
+2. Write and run it in RStudio as usual. Use `$$ ... $$` for all math, inline or display.
+3. From the repository folder, run `bin/render-post.sh _quarto/YYYY-MM-DD-short-slug.qmd en` (or `bn`).
+
+That writes the post to `_posts/en/` (or `_posts/bn/`) and the figures to `assets/img/blog/YYYY-MM-DD-short-slug/`. Commit all three: the `.qmd`, the `.md`, and the figure folder. Re-run step 3 after every edit; never edit the generated `.md` by hand.
+
 ## Translations
 
 If a post exists in both languages, give both files the same `ref:` value. Each version then links to the other. If a post has no translation, delete the `ref:` line.
