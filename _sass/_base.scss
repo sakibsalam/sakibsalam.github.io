@@ -719,11 +719,14 @@ progress {
 
 // Resume page
 .resume h3 { margin-top: 1.75rem; padding-bottom: .25rem; border-bottom: 1px solid var(--global-divider-color); font-size: 1.15rem; text-transform: uppercase; letter-spacing: .04em; }
-.resume-row { display: flex; justify-content: space-between; column-gap: 1rem; row-gap: 0; flex-wrap: wrap; margin-top: .6rem; }
-.resume-row > span:last-child { color: var(--global-text-color-light); white-space: nowrap; }
-.resume-sub { margin: 0 0 .4rem; color: var(--global-text-color-light); font-size: .95rem; }
+.resume-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: .6rem; }
+.resume-row > span:last-child { flex-shrink: 0; white-space: nowrap; opacity: .7; font-size: .95rem; }
+.resume-sub { margin: 0 0 .4rem; opacity: .7; font-size: .95rem; }
 .resume-pdf { float: right; display: inline-flex; align-items: center; gap: .5rem; margin: -3.4rem 0 0 1rem; font-size: .95rem; color: var(--global-theme-color); }
 .resume-pdf i { font-size: 1.9rem; }
-.resume-pdf:hover { color: var(--global-hover-color); }
 .resume ul { padding-left: 1.2rem; }
 .resume li { margin-bottom: .35rem; }
+@media (max-width: 576px) {
+  .resume-row { flex-direction: column; gap: 0; }
+  .resume-pdf { float: none; margin: -.5rem 0 1rem; }
+}
