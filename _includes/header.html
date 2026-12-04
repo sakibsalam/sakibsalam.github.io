@@ -97,8 +97,8 @@
               {%- if site.enable_darkmode %}
 
               <!-- CV -->
-              <li id="show-cv" class="nav-item">
-                <a class="nav-link" target="_blank" href="{{ '/assets/pdf/sakib_resume.pdf' | prepend: site.baseurl | prepend: site.url }}">
+              <li id="show-cv" class="nav-item {% if page.permalink == '/resume/' %}active{% endif %}">
+                <a class="nav-link" href="{{ '/resume/' | relative_url }}">
                 Resume
                 </a>
               </li>
